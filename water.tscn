@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dor7uwux2u1yv"]
+
+[ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="1_qi1wl"]
+[ext_resource type="PackedScene" uid="uid://cmft4wm2a2wbw" path="res://kapal.tscn" id="2_dcmoc"]
+[ext_resource type="PackedScene" uid="uid://dslb3e1iiscrl" path="res://player.tscn" id="3_qmoj4"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1151.0
+offset_bottom = 649.0
+texture = ExtResource("1_qi1wl")
+stretch_mode = 1
+
+[node name="kapal" parent="." instance=ExtResource("2_dcmoc")]
+position = Vector2(535, 277)
+scale = Vector2(2.755, 2.755)
+
+[node name="Player" parent="." instance=ExtResource("3_qmoj4")]
+z_index = 1
+position = Vector2(554, 283)
+scale = Vector2(2.755, 2.755)

@@ -1,0 +1,87 @@
+[gd_scene load_steps=12 format=3 uid="uid://cmft4wm2a2wbw"]
+
+[ext_resource type="Texture2D" uid="uid://cay24nw7qkfui" path="res://Assets/boat idle.png" id="2_apxv7"]
+[ext_resource type="Texture2D" uid="uid://dxb276svws54" path="res://Assets/boat moving.png" id="3_e4mbc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q11j4"]
+atlas = ExtResource("2_apxv7")
+region = Rect2(0, 0, 256, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkbl0"]
+atlas = ExtResource("2_apxv7")
+region = Rect2(256, 0, 256, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m255g"]
+atlas = ExtResource("2_apxv7")
+region = Rect2(512, 0, 256, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dr158"]
+atlas = ExtResource("2_apxv7")
+region = Rect2(768, 0, 256, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ns85o"]
+atlas = ExtResource("3_e4mbc")
+region = Rect2(0, 0, 256, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhb70"]
+atlas = ExtResource("3_e4mbc")
+region = Rect2(256, 0, 256, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jd0qk"]
+atlas = ExtResource("3_e4mbc")
+region = Rect2(512, 0, 256, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5y53"]
+atlas = ExtResource("3_e4mbc")
+region = Rect2(768, 0, 256, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iiyyu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q11j4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkbl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m255g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dr158")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ns85o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhb70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jd0qk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5y53")
+}],
+"loop": true,
+"name": &"moving",
+"speed": 8.0
+}]
+
+[node name="kapal" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_iiyyu")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.32054278
+
+[node name="pagar" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="pagar"]
+build_mode = 1
+polygon = PackedVector2Array(-102, -43, -74, -41, -70, 8, -32, 8, -31, 18, -6, 19, -8, -20, -5, -22, -5, -42, 71, -40, 114, -11, 108, 13, 75, 31, 45, 41, -63, 43, -105, 42)
