@@ -1,22 +1,38 @@
-[gd_scene load_steps=4 format=3 uid="uid://dor7uwux2u1yv"]
+[gd_scene load_steps=5 format=3 uid="uid://dor7uwux2u1yv"]
 
 [ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="1_qi1wl"]
 [ext_resource type="PackedScene" uid="uid://cmft4wm2a2wbw" path="res://kapal.tscn" id="2_dcmoc"]
 [ext_resource type="PackedScene" uid="uid://dslb3e1iiscrl" path="res://player.tscn" id="3_qmoj4"]
+[ext_resource type="Script" uid="uid://rele7x8n56eu" path="res://trash_spawner.gd" id="5_x4ob8"]
 
 [node name="Node2D" type="Node2D"]
 
 [node name="TextureRect" type="TextureRect" parent="."]
-offset_right = 1151.0
-offset_bottom = 649.0
+offset_left = -577.0
+offset_top = -1089.0
+offset_right = 2490.0
+offset_bottom = 1703.0
+scale = Vector2(1.1275098, 0.7584461)
 texture = ExtResource("1_qi1wl")
 stretch_mode = 1
 
 [node name="kapal" parent="." instance=ExtResource("2_dcmoc")]
 position = Vector2(535, 277)
-scale = Vector2(2.755, 2.755)
+scale = Vector2(3.86, 3.86)
 
 [node name="Player" parent="." instance=ExtResource("3_qmoj4")]
 z_index = 1
 position = Vector2(554, 283)
 scale = Vector2(2.755, 2.755)
+
+[node name="TrashSpawner" type="Node2D" parent="."]
+script = ExtResource("5_x4ob8")
+jeda_muncul = 8.0
+kecepatan_min = 15.0
+kecepatan_max = 30.0
+
+[node name="Timer" type="Timer" parent="TrashSpawner"]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="TrashSpawner/Timer" to="TrashSpawner" method="_on_timer_timeout"]

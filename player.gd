@@ -3,46 +3,177 @@ extends CharacterBody2D
 @export var speed = 150.0 
 @onready var anim = $AnimatedSprite2D 
 
+@onready var ujung_joran = $UjungJoran 
+@onready var tali = $TaliPancing 
+@onready var ikon_alert = $IkonAlert 
+
+const BOBBER_SCENE = preload("res://bobber.tscn")
+const BAYANGAN_SCENE = preload("res://bayangan_ikan.tscn") # Memanggil scene bayangan
+
+var is_fishing = false 
+var kail_terlempar = false 
+var bobber_aktif = null 
+var ikan_gigit = false 
+
+func _ready():
+	tali.visible = false 
+	ikon_alert.visible = false 
+
 func _physics_process(delta):
-	# 1. Mengambil input dari tombol arah (WASD / Panah)
+	if is_fishing:
+		return 
+
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	velocity = direction * speed
-	
-	# 2. Menggerakkan karakter
 	move_and_slide()
 	
-	# 3. Mengatur Animasi dan POSISI GAMBAR
 	if velocity.length() > 0:
 		if velocity.x > 0: 
-			# Jalan ke Kanan
 			anim.play("walk_side")
-			anim.flip_h = false # Gambar tidak dibalik
-			# Ganti angka di bawah ini untuk menggeser gambar (X, Y)
-			anim.position = Vector2(-5, 5) 
-			
+			anim.flip_h = false
 		elif velocity.x < 0: 
-			# Jalan ke Kiri
 			anim.play("walk_side")
-			anim.flip_h = true # Gambar dibalik menghadap kiri
-			# Ganti angka di bawah ini, biasanya nilai X-nya dibalik dari yang kanan
-			anim.position = Vector2(5, 5) 
-			
+			anim.flip_h = true
 		elif velocity.y > 0: 
-			# Jalan ke Bawah (Ke arah layar)
 			anim.play("walk_down")
 			anim.flip_h = false
-			# Asumsi walk_down sejajar dengan idle_down, jadi tetap 0,0
-			anim.position = Vector2(0, 0) 
-			
 		elif velocity.y < 0: 
-			# Jalan ke Atas (Membelakangi layar)
 			anim.play("walk_up")
 			anim.flip_h = false
-			# Ganti angka di bawah ini kalau walk_up juga agak geser
-			anim.position = Vector2(-3, 8) 
 	else:
-		# Saat karakter diam, kembalikan ke animasi idle
 		anim.play("idle_down")
 		anim.flip_h = false
-		# SANGAT PENTING: Kembalikan posisi ke titik tengah asli
-		anim.position = Vector2(0, 0)
+
+func _process(delta):
+	if kail_terlempar and bobber_aktif != null:
+		tali.clear_points() 
+		tali.add_point(ujung_joran.position) 
+		var posisi_lokal_bobber = tali.to_local(bobber_aktif.global_position)
+		tali.add_point(posisi_lokal_bobber)
+
+func _unhandled_input(event):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		
+		# --- SCANNER PENDETEKSI SAMPAH ---
+		# Bikin alat scan ke dunia 2D
+		var space_state = get_world_2d().direct_space_state
+		var query = PhysicsPointQueryParameters2D.new()
+		query.position = get_global_mouse_position() # Titik scan ada di posisi mouse
+		
+		query.collide_with_areas = true
+		# Tembakkan scanner-nya!
+		
+		var hasil_klik = space_state.intersect_point(query)
+		
+		# Cek apakah scanner nabrak sesuatu?
+		if hasil_klik.size() > 0:
+			for objek in hasil_klik:
+				if objek.collider is Area2D: 
+					# Kalau yang diklik adalah Area2D (Sampah), batalkan mancing!
+					# Biarkan script sampah.gd yang mengambil alih kliknya.
+					return 
+		# ---------------------------------
+		
+		# Kalau scannernya nggak nabrak sampah, baru boleh mancing:
+		if not is_fishing:
+			mulai_mancing()
+		elif is_fishing:
+			tarik_pancingan()
+			
+func mulai_mancing():
+	is_fishing = true 
+	ikan_gigit = false 
+	ikon_alert.visible = false 
+	velocity = Vector2.ZERO 
+	
+	anim.play("throw_down")
+	await anim.animation_finished
+	
+	bobber_aktif = BOBBER_SCENE.instantiate()
+	get_tree().current_scene.add_child(bobber_aktif) 
+	bobber_aktif.global_position = ujung_joran.global_position
+	
+	kail_terlempar = true 
+	tali.visible = true   
+	
+	var target_jatuh = bobber_aktif.global_position + Vector2(0, 200) 
+	
+	var tween = create_tween()
+	tween.tween_property(bobber_aktif, "global_position", target_jatuh, 0.4)\
+		.set_ease(Tween.EASE_OUT)\
+		.set_trans(Tween.TRANS_QUAD)
+		
+	await tween.finished
+	
+	if bobber_aktif != null:
+		bobber_aktif.mendarat_di_air()
+		
+		# --- SISTEM BAYANGAN IKAN & TIMER ---
+		var waktu_tunggu = randf_range(3.0, 6.0) # Total waktu nunggu
+		var durasi_berenang = 1.5 # Waktu bayangan nyamperin kail
+		var waktu_sebelum_muncul = waktu_tunggu - durasi_berenang 
+		
+		print("Plung! Menunggu ikan...")
+		
+		# 1. Tunggu sampai bayangan harus muncul
+		await get_tree().create_timer(waktu_sebelum_muncul).timeout
+		
+		# 2. Cek apakah pemain keburu narik pancingan duluan?
+		if not kail_terlempar or bobber_aktif == null:
+			return # Batalkan kemunculan ikan
+			
+		# 3. Spawn Bayangan Ikan
+		var bayangan = BAYANGAN_SCENE.instantiate()
+		get_tree().current_scene.add_child(bayangan)
+		
+		# --- TAMBAHIN BARIS INI BIAR ANIMASINYA MAIN ---
+		bayangan.get_node("AnimatedSprite2D").play("bayangan_ikan")
+		# -----------------------------------------------
+		
+		# Taruh bayangan di posisi acak di sekitar bobber
+		var offset_acak = Vector2(randf_range(-60, 60), randf_range(40, 80))
+		bayangan.global_position = bobber_aktif.global_position + offset_acak
+		
+		# 4. Animasikan bayangan berenang menuju bobber
+		var tween_ikan = create_tween()
+		tween_ikan.tween_property(bayangan, "global_position", bobber_aktif.global_position, durasi_berenang)
+		
+		await tween_ikan.finished
+		
+		# 5. Cek lagi, siapa tau ditarik pas ikannya lagi berenang
+		if not kail_terlempar or bobber_aktif == null:
+			bayangan.queue_free()
+			return
+			
+		# 6. Ikan sampai! Hapus bayangan (seolah nyelam gigit kail)
+		bayangan.queue_free()
+		
+		# 7. MUNCULKAN IKON "!"
+		ikan_gigit = true
+		ikon_alert.visible = true 
+		
+		var tween_alert = create_tween()
+		tween_alert.tween_property(ikon_alert, "position:y", -10.0, 0.1).as_relative().set_trans(Tween.TRANS_BOUNCE)
+		tween_alert.tween_property(ikon_alert, "position:y", 10.0, 0.1).as_relative().set_trans(Tween.TRANS_BOUNCE)
+		
+		print("IKAN GIGIT! CEPAT TARIK!")
+
+func tarik_pancingan():
+	ikon_alert.visible = false 
+	
+	if ikan_gigit:
+		print("DAPAT IKAN! Masuk ke Tension Minigame...")
+	else:
+		print("YAH, DITARIK TERLALU CEPAT / KOSONG!")
+	
+	if bobber_aktif != null:
+		bobber_aktif.queue_free()
+		bobber_aktif = null
+		
+	kail_terlempar = false 
+	tali.visible = false   
+	
+	anim.play("retrieve_down")
+	await anim.animation_finished
+	
+	is_fishing = false

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpdevtyffgcex"]
+
+[ext_resource type="Script" uid="uid://c8dan75nnfk3a" path="res://sampah.gd" id="1_1aha3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hhim2"]
+
+[node name="Sampah" type="Area2D"]
+script = ExtResource("1_1aha3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(4.615, 4.615)
+shape = SubResource("RectangleShape2D_hhim2")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

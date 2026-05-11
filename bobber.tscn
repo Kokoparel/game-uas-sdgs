@@ -1,0 +1,103 @@
+[gd_scene load_steps=16 format=3 uid="uid://63lgshtsgw4f"]
+
+[ext_resource type="Script" uid="uid://4s8j7aj4jjsj" path="res://bobber.gd" id="1_44ejl"]
+[ext_resource type="Texture2D" uid="uid://d4qc4e4fh68g" path="res://Assets/bobber 1.png" id="1_o8wi5"]
+[ext_resource type="Texture2D" uid="uid://r0rycxpvxcqe" path="res://Assets/Water movement.png" id="2_44ejl"]
+[ext_resource type="Texture2D" uid="uid://dpngiuc0cfmre" path="res://Assets/Water movement 2.png" id="4_q8giw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8giw"]
+atlas = ExtResource("2_44ejl")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iq3pf"]
+atlas = ExtResource("2_44ejl")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2rgq"]
+atlas = ExtResource("2_44ejl")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7w7y"]
+atlas = ExtResource("2_44ejl")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_104k8"]
+atlas = ExtResource("2_44ejl")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3y77"]
+atlas = ExtResource("4_q8giw")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rvf0"]
+atlas = ExtResource("4_q8giw")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha55w"]
+atlas = ExtResource("4_q8giw")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_be70k"]
+atlas = ExtResource("4_q8giw")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5it6w"]
+atlas = ExtResource("4_q8giw")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d3y77"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8giw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iq3pf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2rgq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7w7y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_104k8")
+}],
+"loop": true,
+"name": &"RiakAir",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3y77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rvf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ha55w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_be70k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5it6w")
+}],
+"loop": true,
+"name": &"RiakAir_2",
+"speed": 8.0
+}]
+
+[node name="Bobber" type="Node2D"]
+scale = Vector2(1.665, 1.665)
+script = ExtResource("1_44ejl")
+
+[node name="KailGambar" type="Sprite2D" parent="."]
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_o8wi5")
+
+[node name="RiakAir" type="AnimatedSprite2D" parent="."]
+position = Vector2(-0.6006006, 1.8018018)
+sprite_frames = SubResource("SpriteFrames_d3y77")
+animation = &"RiakAir_2"
+frame_progress = 0.6740449
