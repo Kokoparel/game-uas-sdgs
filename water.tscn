@@ -1,9 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://dor7uwux2u1yv"]
+[gd_scene load_steps=8 format=3 uid="uid://dor7uwux2u1yv"]
 
 [ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="1_qi1wl"]
 [ext_resource type="PackedScene" uid="uid://cmft4wm2a2wbw" path="res://kapal.tscn" id="2_dcmoc"]
 [ext_resource type="PackedScene" uid="uid://dslb3e1iiscrl" path="res://player.tscn" id="3_qmoj4"]
+[ext_resource type="Script" uid="uid://bro67w8kwjsci" path="res://timer_label.gd" id="5_746c1"]
 [ext_resource type="Script" uid="uid://rele7x8n56eu" path="res://trash_spawner.gd" id="5_x4ob8"]
+[ext_resource type="Texture2D" uid="uid://d2muy84mj6uwn" path="res://Assets/game over.png" id="6_746c1"]
+[ext_resource type="Script" uid="uid://bp78lcnlh7cuy" path="res://tombol_game_over.gd" id="7_3g7ry"]
 
 [node name="Node2D" type="Node2D"]
 
@@ -25,6 +28,8 @@ z_index = 1
 position = Vector2(554, 283)
 scale = Vector2(2.755, 2.755)
 
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
 [node name="TrashSpawner" type="Node2D" parent="."]
 script = ExtResource("5_x4ob8")
 jeda_muncul = 8.0
@@ -34,5 +39,34 @@ kecepatan_max = 30.0
 [node name="Timer" type="Timer" parent="TrashSpawner"]
 wait_time = 3.0
 autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer"]
+offset_left = 789.0
+offset_top = 17.0
+offset_right = 843.34784
+offset_bottom = 50.620686
+scale = Vector2(2.76, 2.3200002)
+script = ExtResource("5_746c1")
+
+[node name="OverlayGelap" type="ColorRect" parent="CanvasLayer"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5921569)
+
+[node name="TombolGameOver" type="TextureButton" parent="CanvasLayer"]
+process_mode = 3
+offset_left = 424.0
+offset_top = 244.0
+offset_right = 716.0
+offset_bottom = 315.0
+texture_normal = ExtResource("6_746c1")
+script = ExtResource("7_3g7ry")
 
 [connection signal="timeout" from="TrashSpawner/Timer" to="TrashSpawner" method="_on_timer_timeout"]

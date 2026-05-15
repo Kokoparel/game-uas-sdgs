@@ -30,12 +30,22 @@ func _process(delta):
 		queue_free()
 
 # Fungsi ini yang tadi kita hubungkan lewat fitur Signal
+# Di dalam fungsi _on_input_event (saat diklik)
 func _on_input_event(viewport, event, shape_idx):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		
-		# --- BARIS AJAIB: Hentikan klik biar nggak bocor ke Player ---
 		get_viewport().set_input_as_handled()
-		# -------------------------------------------------------------
 		
-		print("Sampah diambil! Waktu +5 Detik")
-		queue_free()
+		# --- BERI HADIAH WAKTU ---
+		GameManager.tambah_waktu(5.0) 
+		# -------------------------
+		
+		queue_free() 
+
+# Fungsi baru yang dipanggil otomatis kalau sampah keluar layar
+func _on_visible_on_screen_notifier_2d_screen_exited():
+	# --- BERI HUKUMAN WAKTU ---
+	# Kita beri hukuman kalau sampah lolos
+	GameManager.kurangi_waktu(3.0) 
+	# --------------------------
+	
+	queue_free() # Hapus sampahnya biar gak menuh-menuhin memori

@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var ikon_alert = $IkonAlert 
 
 const BOBBER_SCENE = preload("res://bobber.tscn")
+const TENSION_MINIGAME_SCENE = preload("res://tension_minigame.tscn")
 const BAYANGAN_SCENE = preload("res://bayangan_ikan.tscn") # Memanggil scene bayangan
 
 var is_fishing = false 
@@ -161,11 +162,7 @@ func mulai_mancing():
 func tarik_pancingan():
 	ikon_alert.visible = false 
 	
-	if ikan_gigit:
-		print("DAPAT IKAN! Masuk ke Tension Minigame...")
-	else:
-		print("YAH, DITARIK TERLALU CEPAT / KOSONG!")
-	
+	# Bersihkan laut (hapus kail dan tali)
 	if bobber_aktif != null:
 		bobber_aktif.queue_free()
 		bobber_aktif = null
@@ -173,7 +170,24 @@ func tarik_pancingan():
 	kail_terlempar = false 
 	tali.visible = false   
 	
+	# Mainkan animasi narik
 	anim.play("retrieve_down")
 	await anim.animation_finished
 	
-	is_fishing = false
+	# --- PERCABANGAN LOGIKA ---
+	if ikan_gigit:
+		print("DAPAT IKAN! Masuk ke Tension Minigame...")
+		
+		# Panggil dan munculkan UI Minigame ke layar
+		var minigame = TENSION_MINIGAME_SCENE.instantiate()
+		get_tree().current_scene.add_child(minigame)
+		
+		# Mulai gamenya!
+		minigame.mulai_minigame(0, global_position) 
+		
+		# CATATAN: is_fishing TETAP TRUE di sini. 
+		# Nanti pas minigame-nya selesai (menang/kalah), script tension_minigame.gd 
+		# yang bakal otomatis ngelepasin (is_fishing = false) biar player bisa jalan lagi.
+	else:
+		print("YAH, DITARIK TERLALU CEPAT / KOSONG!")
+		is_fishing = false # Buka kunci player karena gak ada ikan

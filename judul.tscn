@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjxtqjcsnrvlc"]
+
+[ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="1_druh1"]
+[ext_resource type="Texture2D" uid="uid://0kgdntirp28w" path="res://Assets/judul_red_transparent.png" id="2_vcp2x"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -577.0
+offset_top = -1089.0
+offset_right = 2490.0
+offset_bottom = 1703.0
+scale = Vector2(1.1275098, 0.7584461)
+texture = ExtResource("1_druh1")
+stretch_mode = 1
+
+[node name="JudulRedTransparent" type="Sprite2D" parent="."]
+position = Vector2(573, 314)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("2_vcp2x")
