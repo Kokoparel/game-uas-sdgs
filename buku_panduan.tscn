@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://djw0puyquyson"]
+
+[ext_resource type="Script" uid="uid://c82j6qs7cmqwh" path="res://buku_panduan.gd" id="1_oj6e2"]
+[ext_resource type="Texture2D" uid="uid://dwr4q72ky4f2u" path="res://Assets/Next.png" id="3_s3ima"]
+[ext_resource type="Texture2D" uid="uid://btfvc2qb6qcvd" path="res://Assets/Previous.png" id="4_p8x84"]
+[ext_resource type="AudioStream" uid="uid://cg82jch3qql4f" path="res://Assets/Flipping page.mp3" id="5_oj6e2"]
+[ext_resource type="Texture2D" uid="uid://b6vguri04sgy1" path="res://Assets/NO.png" id="5_w4enj"]
+
+[node name="BukuPanduan" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_oj6e2")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5254902)
+
+[node name="BingkaiBuku" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -252.0
+offset_right = 144.0
+offset_bottom = 252.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureHalaman" type="TextureRect" parent="BingkaiBuku"]
+layout_mode = 0
+offset_left = -174.0
+offset_top = 9.0
+offset_right = 466.0
+offset_bottom = 489.0
+
+[node name="TombolNext" type="TextureButton" parent="BingkaiBuku"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 182.0
+offset_top = -282.0
+offset_right = 474.0
+offset_bottom = -207.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("3_s3ima")
+
+[node name="TombolPrev" type="TextureButton" parent="BingkaiBuku"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -438.0
+offset_top = -282.0
+offset_right = -146.0
+offset_bottom = -211.0
+grow_vertical = 0
+texture_normal = ExtResource("4_p8x84")
+texture_pressed = ExtResource("4_p8x84")
+
+[node name="TombolTutup" type="TextureButton" parent="BingkaiBuku"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 184.0
+offset_top = -59.0
+offset_right = 264.0
+offset_bottom = 21.0
+grow_horizontal = 0
+texture_normal = ExtResource("5_w4enj")
+
+[node name="SuaraKertas" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("5_oj6e2")

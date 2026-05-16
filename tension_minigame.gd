@@ -1,5 +1,7 @@
 extends CanvasLayer 
 
+const POPUP_IKAN_SCENE = preload("res://popup_ikan.tscn") # Taruh ini paling atas script!
+
 @onready var background_bar = $BackgroundBar
 @onready var zona_hijau = $BackgroundBar/ZonaHijau
 @onready var ikan_target = $BackgroundBar/IkanTarget
@@ -62,6 +64,11 @@ func mulai_minigame(tingkat_kesulitan_ikan, posisi_player = Vector2.ZERO):
 	ikan_target.position.x = (bg_width / 2.0) - (ikan_width / 2.0)
 	target_posisi_ikan = ikan_target.position.x
 	
+	$BGMMini.play() # <--- NYALAKAN BGM TEGANG	
+	var bgm_idle = get_tree().current_scene.get_node_or_null("BGMIdle")
+	if bgm_idle:
+		bgm_idle.stop()
+		
 	show()
 	set_process(true)
 	print("--- TENSION MINIGAME DIMULAI! ---")
@@ -106,11 +113,26 @@ func selesai_minigame(berhasil_tangkap):
 	set_process(false)
 	hide() 
 	
+	$BGMMini.stop() # <--- MATIKAN BGM TEGANG
+	
 	if berhasil_tangkap:
 		print("!!! MENANG !!! IKAN TERCIDUK!")
+		# --- PANGGIL POPUP GACHA ---
+		var popup = POPUP_IKAN_SCENE.instantiate()
+		get_tree().current_scene.add_child(popup)
+		popup.munculkan_ikan()
+		# ---------------------------
 	else:
 		print("YAH, IKANNYA LEPAS!")
-		
-	var player = get_tree().current_scene.get_node_or_null("Player") 
-	if player:
-		player.is_fishing = false
+		# Kalau kalah, langsung lepasin player biar bisa mancing lagi
+		# ... (di dalam tension_minigame.gd) ...
+		$SuaraGagal.play() # <--- BUNYIKAN SUARA GAGAL
+		# --- BARU: Hidupkan lagi musik santai kapal karena gak jadi dapet ikan ---
+		var bgm_idle = get_tree().current_scene.get_node_or_null("BGMIdle")
+		if bgm_idle:
+			bgm_idle.play()
+			
+		var player = get_tree().current_scene.get_node_or_null("Player") 
+		if player:
+			player.is_fishing = false
+			player.lagi_minigame = false # <--- BUKA KUNCINYA DI SINI

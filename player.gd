@@ -15,7 +15,8 @@ var is_fishing = false
 var kail_terlempar = false 
 var bobber_aktif = null 
 var ikan_gigit = false 
-
+var lagi_minigame = false
+	
 func _ready():
 	tali.visible = false 
 	ikon_alert.visible = false 
@@ -76,9 +77,10 @@ func _unhandled_input(event):
 		# ---------------------------------
 		
 		# Kalau scannernya nggak nabrak sampah, baru boleh mancing:
+# Kalau scannernya nggak nabrak sampah, baru boleh mancing:
 		if not is_fishing:
 			mulai_mancing()
-		elif is_fishing:
+		elif is_fishing and not lagi_minigame: # <--- TAMBAHIN SYARAT INI
 			tarik_pancingan()
 			
 func mulai_mancing():
@@ -160,8 +162,13 @@ func mulai_mancing():
 		print("IKAN GIGIT! CEPAT TARIK!")
 
 func tarik_pancingan():
-	ikon_alert.visible = false 
+	# --- 1. LANGSUNG KUNCI GEMBOK DI SINI ---
+	# Biar pas animasi narik jalan, klik player diabaikan
+	lagi_minigame = true 
+	# ----------------------------------------
 	
+	ikon_alert.visible = false
+
 	# Bersihkan laut (hapus kail dan tali)
 	if bobber_aktif != null:
 		bobber_aktif.queue_free()
@@ -178,16 +185,25 @@ func tarik_pancingan():
 	if ikan_gigit:
 		print("DAPAT IKAN! Masuk ke Tension Minigame...")
 		
-		# Panggil dan munculkan UI Minigame ke layar
 		var minigame = TENSION_MINIGAME_SCENE.instantiate()
 		get_tree().current_scene.add_child(minigame)
 		
-		# Mulai gamenya!
 		minigame.mulai_minigame(0, global_position) 
 		
-		# CATATAN: is_fishing TETAP TRUE di sini. 
-		# Nanti pas minigame-nya selesai (menang/kalah), script tension_minigame.gd 
-		# yang bakal otomatis ngelepasin (is_fishing = false) biar player bisa jalan lagi.
+		# (Gembok dibiarkan terkunci, nanti dibuka oleh tension_minigame.gd saat selesai)
 	else:
 		print("YAH, DITARIK TERLALU CEPAT / KOSONG!")
-		is_fishing = false # Buka kunci player karena gak ada ikan
+		is_fishing = false 
+		
+		# --- 2. BUKA GEMBOKNYA DI SINI! ---
+		# Biar player bisa mancing lagi dengan normal!
+		lagi_minigame = false 
+		# ----------------------------------
+		
+func _on_tombol_buku_pressed():
+	# Pause gamenya biar waktu mancing gak jalan pas lagi baca!
+	get_tree().paused = true 
+	
+	# Panggil bukunya
+	var buku = preload("res://buku_panduan.tscn").instantiate()
+	get_tree().current_scene.add_child(buku)

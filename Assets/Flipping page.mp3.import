@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cg82jch3qql4f"
+path="res://.godot/imported/Flipping page.mp3-e67ac0d1de2aa8692d7455d48c320078.mp3str"
+
+[deps]
+
+source_file="res://Assets/Flipping page.mp3"
+dest_files=["res://.godot/imported/Flipping page.mp3-e67ac0d1de2aa8692d7455d48c320078.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

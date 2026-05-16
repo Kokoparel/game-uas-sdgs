@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://ce113vmvpme6c"]
+[gd_scene load_steps=8 format=3 uid="uid://ce113vmvpme6c"]
 
 [ext_resource type="Texture2D" uid="uid://dp7ect246dug8" path="res://Assets/sanitybar iwak-4.png" id="1_fog5m"]
 [ext_resource type="Script" uid="uid://bulvfhdfuortg" path="res://tension_minigame.gd" id="1_hs83w"]
 [ext_resource type="Texture2D" uid="uid://0npg8b0jhroi" path="res://Assets/Frame 3.png" id="2_hs83w"]
 [ext_resource type="Texture2D" uid="uid://bg0acq32wartd" path="res://Assets/Frame 4.png" id="3_33eu3"]
 [ext_resource type="Texture2D" uid="uid://dnb36tr0ewq0k" path="res://Assets/sanitybar iwak-3.png" id="4_8o5ve"]
+[ext_resource type="AudioStream" uid="uid://bu223fpjjv2qf" path="res://Assets/BGM pas di kail dapat ikan.mp3" id="6_8o5ve"]
+[ext_resource type="AudioStream" uid="uid://b7o811ae82wld" path="res://Assets/Sound ikan gagal di pancing.mp3" id="7_x0fk0"]
 
 [node name="TensionMinigame" type="CanvasLayer"]
 script = ExtResource("1_hs83w")
@@ -45,3 +47,10 @@ offset_bottom = 204.0
 scale = Vector2(0.555, 0.555)
 texture_under = ExtResource("1_fog5m")
 texture_progress = ExtResource("4_8o5ve")
+
+[node name="BGMMini" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_8o5ve")
+
+[node name="SuaraGagal" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_x0fk0")
+volume_db = 5.0

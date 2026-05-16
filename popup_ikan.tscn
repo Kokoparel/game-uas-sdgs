@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://4oeuuyk0w0fr"]
+
+[ext_resource type="Texture2D" uid="uid://br53cx8uy3ix4" path="res://Assets/keep release iwak-1.png" id="1_8wh1x"]
+[ext_resource type="Script" uid="uid://do26ffsrb83xy" path="res://popup_ikan.gd" id="1_lgfeh"]
+[ext_resource type="Texture2D" uid="uid://ddovrweftrv5s" path="res://Assets/Frame 6.png" id="2_lgfeh"]
+[ext_resource type="Texture2D" uid="uid://deqorly6lqxkt" path="res://Assets/Frame 5.png" id="3_xcjuj"]
+[ext_resource type="AudioStream" uid="uid://b2x4iehr5u1d2" path="res://Assets/Sound ikan berhasil di pancing.mp3" id="5_xcjuj"]
+
+[node name="PopupIkan" type="CanvasLayer"]
+script = ExtResource("1_lgfeh")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5294118)
+
+[node name="BingkaiPopup" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -342.5
+offset_top = -222.0
+offset_right = 342.5
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_8wh1x")
+
+[node name="GambarIkan" type="TextureRect" parent="BingkaiPopup"]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 88.0
+offset_right = 425.0
+offset_bottom = 259.0
+
+[node name="TombolKeep" type="TextureButton" parent="BingkaiPopup"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 276.0
+offset_right = 301.0
+offset_bottom = 372.0
+texture_normal = ExtResource("2_lgfeh")
+
+[node name="TombolRelease" type="TextureButton" parent="BingkaiPopup"]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 276.0
+offset_right = 558.0
+offset_bottom = 372.0
+texture_normal = ExtResource("3_xcjuj")
+
+[node name="SuaraMenang" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("5_xcjuj")
+volume_db = 5.0

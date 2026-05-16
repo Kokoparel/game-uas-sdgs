@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bu223fpjjv2qf"
+path="res://.godot/imported/BGM pas di kail dapat ikan.mp3-ce5a1802edc70b37dac06100c025720a.mp3str"
+
+[deps]
+
+source_file="res://Assets/BGM pas di kail dapat ikan.mp3"
+dest_files=["res://.godot/imported/BGM pas di kail dapat ikan.mp3-ce5a1802edc70b37dac06100c025720a.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
