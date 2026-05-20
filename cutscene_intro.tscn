@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bdvabgtid5pmt"]
+
+[ext_resource type="Script" uid="uid://dfhcv6y0em5s2" path="res://cutscene_intro.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="2_water"]
+[ext_resource type="Texture2D" uid="uid://dyyuav4rplo5v" path="res://Assets/coast (full).png" id="3_coast"]
+[ext_resource type="PackedScene" uid="uid://cmft4wm2a2wbw" path="res://kapal.tscn" id="4_kapal"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(1, 1, 1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
+
+[node name="CutsceneIntro" type="Node2D" unique_id=1361337677]
+script = ExtResource("1_script")
+
+[node name="Laut" type="TextureRect" parent="." unique_id=369458618]
+offset_left = -547.0
+offset_top = -698.0
+offset_right = 2443.0
+offset_bottom = 1505.0
+texture = ExtResource("2_water")
+stretch_mode = 1
+
+[node name="Pantai" type="Sprite2D" parent="." unique_id=167028635]
+position = Vector2(264, 356.00003)
+scale = Vector2(2.0996094, 2.0243254)
+texture = ExtResource("3_coast")
+
+[node name="Kapal" parent="." unique_id=163348866 instance=ExtResource("4_kapal")]
+position = Vector2(480, 429)
+
+[node name="DialogBox" type="Label" parent="." unique_id=366138887]
+modulate = Color(1, 1, 1, 0)
+offset_right = 320.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_1")
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=746669394]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+

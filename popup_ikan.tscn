@@ -34,7 +34,7 @@ color_ramp = SubResource("GradientTexture1D_f0lqg")
 [node name="PopupIkan" type="CanvasLayer"]
 script = ExtResource("1_lgfeh")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1448633964]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -42,7 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5294118)
 
-[node name="BingkaiPopup" type="TextureRect" parent="."]
+[node name="BingkaiPopup" type="TextureRect" parent="." unique_id=1103428731]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -70,7 +70,7 @@ offset_top = 88.0
 offset_right = 425.0
 offset_bottom = 259.0
 
-[node name="TombolKeep" type="TextureButton" parent="BingkaiPopup"]
+[node name="TombolKeep" type="TextureButton" parent="BingkaiPopup" unique_id=1170407229]
 layout_mode = 0
 offset_left = 117.0
 offset_top = 276.0
@@ -78,7 +78,7 @@ offset_right = 301.0
 offset_bottom = 372.0
 texture_normal = ExtResource("2_lgfeh")
 
-[node name="TombolRelease" type="TextureButton" parent="BingkaiPopup"]
+[node name="TombolRelease" type="TextureButton" parent="BingkaiPopup" unique_id=249222541]
 layout_mode = 0
 offset_left = 374.0
 offset_top = 276.0
@@ -86,7 +86,7 @@ offset_right = 558.0
 offset_bottom = 372.0
 texture_normal = ExtResource("3_xcjuj")
 
-[node name="SuaraMenang" type="AudioStreamPlayer" parent="."]
+[node name="SuaraMenang" type="AudioStreamPlayer" parent="." unique_id=1130039878]
 process_mode = 3
 stream = ExtResource("5_xcjuj")
 volume_db = 5.0

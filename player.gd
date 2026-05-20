@@ -56,6 +56,7 @@ func _process(delta):
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var mouse_pos = get_global_mouse_position()
 		
 		# --- SCANNER PENDETEKSI SAMPAH ---
 		var space_state = get_world_2d().direct_space_state
@@ -70,8 +71,20 @@ func _unhandled_input(event):
 					return 
 		# ---------------------------------
 		
-		# --- LOGIKA KLIK YANG BARU & AMAN ---
 		if not is_fishing:
+			# --- CEK APAKAH MANCING KE LAUT ---
+			# Tembakkan sinar (raycast) dari player ke titik klik
+			var ray_query = PhysicsRayQueryParameters2D.create(global_position, mouse_pos)
+			ray_query.exclude = [get_rid()] # Abaikan tubuh player
+			var ray_result = space_state.intersect_ray(ray_query)
+			
+			# Jika sinar menabrak garis tepi kapal, berarti kursor ada di LUAR kapal (di laut)!
+			# Jika kosong (tidak ada yang ditabrak), berarti klik masih di dalam kapal.
+			if ray_result.is_empty():
+				print("Kail jatuh di kapal! Klik area di luar kapal (laut).")
+				return
+			# ----------------------------------
+			
 			mulai_mancing()
 		elif is_fishing:
 			if sedang_melempar:

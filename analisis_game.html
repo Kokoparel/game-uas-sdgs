@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Ekstensif Keseluruhan Proyek Game UAS SDGs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .disclaimer {
+            background-color: #ffeaa7;
+            padding: 15px;
+            border-left: 5px solid #fdcb6e;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #16a085;
+            margin-bottom: 5px;
+        }
+        p {
+            margin-top: 5px;
+        }
+        .file-card {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        .file-card:hover {
+            transform: translateX(5px);
+            border-color: #3498db;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            margin-left: 10px;
+        }
+        .badge.gd { background-color: #3498db; }
+        .badge.tscn { background-color: #e67e22; }
+        .badge.core { background-color: #e74c3c; }
+        .badge.config { background-color: #95a5a6; }
+        .badge.asset { background-color: #2ecc71; }
+        ul {
+            padding-left: 20px;
+        }
+        .technical-detail {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-left: 3px solid #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Analisis Ekstensif Proyek Game UAS SDGs</h1>
+    
+    <div class="disclaimer">
+        Catatan: Dokumen ini telah diperbarui (V4) mencakup seluruh sistem logika (.gd), desain scene (.tscn), konfigurasi engine (.godot), hingga analisis lengkap struktur folder aset (Assets/).
+    </div>
+
+    <h2>1. Konfigurasi Sistem Induk</h2>
+    <div class="file-card">
+        <h3>project.godot <span class="badge config">.godot</span></h3>
+        <p>File ini adalah jantung dari konfigurasi Godot Engine untuk proyek Anda.</p>
+        <div class="technical-detail">
+            - Nama Game: "Mancing"<br>
+            - Scene Utama (Start): <code>water.tscn</code><br>
+            - Resolusi Jendela Layar: 1280 x 720 pixel<br>
+            - Autoload: <code>GameManager.gd</code> di-load otomatis setiap kali game berjalan.<br>
+            - Filter Tekstur: <code>default_texture_filter=0</code> (Dibuat tajam/pixel-perfect, cocok untuk game 2D Pixel Art).
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>GameManager.gd <span class="badge gd">.gd</span> <span class="badge core">CORE</span></h3>
+        <p>Otak logika game yang mengatur target, skor, dan <i>timer</i>.</p>
+        <div class="technical-detail">
+            - <code>current_time</code> di-set awal ke 60 detik.<br>
+            - <code>targets</code> berupa Dictionary: Hari 1 (4 ikan), Hari 2 (6 ikan), Hari 3 (10 ikan).<br>
+            - Menyediakan sinyal komunikasi antar-UI: <code>time_changed</code>, <code>game_over_signal</code>, <code>objective_changed</code>, <code>day_changed</code>, <code>game_won_signal</code>.
+        </div>
+    </div>
+
+    <h2>2. Peta Utama & Lingkungan</h2>
+    <div class="file-card">
+        <h3>water.tscn <span class="badge tscn">.tscn</span></h3>
+        <p>Kanvas utama tempat semuanya dimainkan.</p>
+        <div class="technical-detail">
+            Berisi Node Utama <code>Node2D</code> dengan TextureRect lautan yang diperbesar (scale 1.12 x 0.75).<br>
+            Memiliki Background Music (BGM): <code>AudioStreamPlayer</code> "BGM Di kapal.mp3" dengan <code>autoplay=true</code>.
+        </div>
+    </div>
+
+    <h2>3. Aktor Game (Pemain & Kapal)</h2>
+    <div class="file-card">
+        <h3>player.gd & player.tscn <span class="badge gd">.gd</span> <span class="badge tscn">.tscn</span></h3>
+        <p>Karakter utama game dengan berbagai animasi rumit (throw, retrieve, walk).</p>
+        <div class="technical-detail">
+            <code>player.tscn</code> menggunakan <code>CharacterBody2D</code> berkecepatan 150.0.<br>
+            Animasi memancing memiliki kecepatan 9 fps, berjalan 5-8 fps.<br>
+            Logika utama di <code>player.gd</code> menggunakan <i>PhysicsPointQueryParameters2D</i> untuk membuat "Scanner Sampah" agar kail tidak dilempar jika klik mengenai sampah.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>kapal.tscn <span class="badge tscn">.tscn</span> & kapal.gd <span class="badge gd">.gd</span></h3>
+        <div class="technical-detail">
+            <code>kapal.gd</code>: Kosong sepenuhnya.<br>
+            <code>kapal.tscn</code>: Memiliki <code>CollisionPolygon2D</code> dengan kurang lebih 60+ titik vertex yang digambar manual untuk mengikuti bentuk pinggiran perahu (pagar) agar player terkurung.
+        </div>
+    </div>
+
+    <h2>4. Set Peralatan Memancing</h2>
+    <div class="file-card">
+        <h3>bobber.gd & bobber.tscn <span class="badge gd">.gd</span> <span class="badge tscn">.tscn</span></h3>
+        <div class="technical-detail">
+            Node visual "KailGambar" di-scale 0.9. Animasi "RiakAir_2" disembunyikan sampai menyentuh air.<br>
+            <code>bobber.gd</code> menggeser posisi Y +/- 2.0 pixel selama 1 detik berulang-ulang menggunakan <code>create_tween().set_loops()</code>.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>bayangan_ikan.tscn <span class="badge tscn">.tscn</span></h3>
+        <div class="technical-detail">
+            Berisi siluet ikan menggunakan <code>AnimatedSprite2D</code> yang dipotong dari sprite sheet 32x32 pixel dengan animasi berkecepatan 8 FPS.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>tension_minigame.gd & tension_minigame.tscn <span class="badge gd">.gd</span> <span class="badge tscn">.tscn</span></h3>
+        <div class="technical-detail">
+            Terdapat logika matematika perbandingan <code>.size.x</code> antara bar dan ikon hijau.<br>
+            UI diturunkan ke Y = -200 agar melayang di atas pemain.<br>
+            Memutar efek suara ketegangan: "BGM pas di kail dapat ikan.mp3" saat aktif, dan "Sound ikan gagal di pancing.mp3" jika gagal.
+        </div>
+    </div>
+
+    <h2>5. Sistem Ekologi (Sampah & Gacha Ikan)</h2>
+    <div class="file-card">
+        <h3>sampah.gd & sampah.tscn <span class="badge gd">.gd</span> <span class="badge tscn">.tscn</span></h3>
+        <div class="technical-detail">
+            Menggunakan <code>Area2D</code>. Jika ditekan (<code>_on_input_event</code>), game memanggil <code>GameManager.tambah_waktu(5.0)</code>.<br>
+            Menggunakan <code>VisibleOnScreenNotifier2D</code> yang akan mendeteksi ketika sampah lolos, dan otomatis memanggil <code>GameManager.kurangi_waktu(3.0)</code>.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>trash_spawner.gd <span class="badge gd">.gd</span></h3>
+        <div class="technical-detail">
+            Kecepatan di-set dari luar: <code>kecepatan_min=15.0</code> dan <code>kecepatan_max=30.0</code> (angka ini diganti (override) di dalam properties <code>water.tscn</code>). Interval spawn 8 detik. Posisi acak (kiri -50 atau kanan 1200) dan Y antara 540-610.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>popup_ikan.gd & popup_ikan.tscn <span class="badge gd">.gd</span> <span class="badge tscn">.tscn</span></h3>
+        <div class="technical-detail">
+            Berisi array Dictionary berisi 10 jenis ikan (4 dilindungi, 6 bebas).<br>
+            Jika UI ini tampil, <code>get_tree().paused = true</code> dijalankan. Memutar suara: "Sound ikan berhasil di pancing.mp3".
+        </div>
+    </div>
+
+    <h2>6. Antarmuka Layar (Canvas Layer UI)</h2>
+    <div class="file-card">
+        <h3>buku_panduan.gd & buku_panduan.tscn <span class="badge gd">.gd</span> <span class="badge tscn">.tscn</span></h3>
+        <div class="technical-detail">
+            Mengisi array dengan 10 gambar halaman.<br>
+            Membunyikan efek: "Flipping page.mp3" setiap kali tombol Next/Prev ditekan.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>judul.tscn <span class="badge tscn">.tscn</span></h3>
+        <div class="technical-detail">
+            Sangat polos. Hanya <code>TextureRect</code> "Water" dan judul transparan "JudulRedTransparent" yang diperkecil (0.38). Belum ada tombol Play di sini.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>layar_transisi.gd & layar_transisi.tscn <span class="badge gd">.gd</span> <span class="badge tscn">.tscn</span></h3>
+        <div class="technical-detail">
+            Tombol memenuhi layar di tengah. Menangani 4 jenis layar (Day 1, 2, 3, Winner). Terdapat ColorRect gelap dengan Opacity ~60%.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>Tombol dan Label Script Kecil <span class="badge gd">.gd</span></h3>
+        <div class="technical-detail">
+            - <code>objective_label.gd</code>: Menggabungkan String <code>"Day " + current_day + " | Target: " + current + "/" + target</code>.<br>
+            - <code>timer_label.gd</code>: Memotong angka desimal panjang menjadi 1 angka di belakang koma menggunakan fungsi <code>snapped(new_time, 0.1)</code>.<br>
+            - <code>tombol_game_over.gd</code>: Mereload scene menggunakan <code>get_tree().reload_current_scene()</code>.
+        </div>
+    </div>
+
+    <h2>7. Daftar Aset & Media (Folder Assets)</h2>
+    <div class="file-card">
+        <h3>Audio <span class="badge asset">.mp3</span></h3>
+        <p>Berisi koleksi suara dan musik yang digunakan dalam game.</p>
+        <div class="technical-detail">
+            - BGM Di kapal.mp3 (~3.7 MB): Musik latar utama yang berputar di level.<br>
+            - BGM pas di kail dapat ikan.mp3 (~350 KB): Suara ketegangan saat minigame tarik ikan.<br>
+            - Flipping page.mp3: Efek suara saat menekan tombol Next/Prev di buku panduan.<br>
+            - Sound ikan berhasil di pancing.mp3: Suara hadiah (reward) saat minigame dimenangkan.<br>
+            - Sound ikan gagal di pancing.mp3: Suara gagal saat bar minigame habis.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>Ikan (Folder "Dilindungi" & "Tidak Dilindungi") <span class="badge asset">.png</span></h3>
+        <p>Spritesheet dan gambar beresolusi tinggi (atau pixel) dari objek ikan yang ditangkap.</p>
+        <div class="technical-detail">
+            <b>Tidak Dilindungi (12 File):</b><br>
+            - Berisi gambar normal & outline untuk: Anchovy, Bass, Catfish, Goldfish, Pufferfish, Rainbow Trout.<br>
+            <b>Dilindungi (8 File):</b><br>
+            - Berisi gambar normal & outline untuk: Angelfish, Clownfish, Crab (Dungeness), Surgeonfish.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>Buku Panduan (Folder "Buku Dilindungi" & "Buku Tidak Dilindungi") <span class="badge asset">.png</span></h3>
+        <p>Kumpulan aset gambar yang digunakan sebagai isi halaman-halaman jurnal buku panduan.</p>
+        <div class="technical-detail">
+            - Buku Dilindungi (4 File): Gambar halaman berformat "iwak dilindungi_[nama ikan].png".<br>
+            - Buku Tidak Dilindungi (6 File): Gambar halaman berformat "iwak aman_[nama ikan].png" serta cover dasarnya.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>Lingkungan & Peta (Coast separate) <span class="badge asset">.png</span></h3>
+        <p>Potongan-potongan tilemap (grid) lautan dan pantai.</p>
+        <div class="technical-detail">
+            Folder <b>Coast (separate)</b> memuat 176 potongan gambar laut kecil-kecil dalam bentuk grid (contoh: <code>Sea_r1_c1.png</code> hingga <code>Sea_r11_c8.png</code>). Potongan-potongan ini kemungkinan adalah aset mentah untuk membuat <i>TileMap</i> di Godot, walaupun saat ini game menggunakan gambar utuh (Water.png) sebagai latar belakang.
+        </div>
+    </div>
+    <div class="file-card">
+        <h3>Animasi Karakter & UI Umum <span class="badge asset">.png</span></h3>
+        <p>Kumpulan grafis yang tidak masuk folder khusus (tergeletak di root folder Assets).</p>
+        <div class="technical-detail">
+            <b>Karakter & Kapal:</b><br>
+            - Bawah idle, Bawah walk, Atas walk, Samping walk.<br>
+            - Bawah retrieve no tali, Bawah throw no tali (frame memancing).<br>
+            - boat idle.png, boat moving.png.<br>
+            <b>UI & Benda:</b><br>
+            - Sampah: botol.png, gabus.png, kaleng.png, kardus.png, masker.png, plastik.png.<br>
+            - UI Minigame: Frame 3, Frame 4, Frame 5, Frame 6, sanitybar iwak (berbagai variasi).<br>
+            - Popup: keep release iwak.png.<br>
+            - Transisi: Day 1, Day 2, Day 3, winner.png, game over.png, judul_red_transparent.png.
+        </div>
+    </div>
+
+    <div class="footer">
+        100% EXHAUSTIVE ANALYSIS - Menyeluruh dari logika .gd hingga arsitektur .tscn, .godot, dan seluruh konten Media Aset (Audio/Visual).
+    </div>
+</div>
+
+</body>
+</html>

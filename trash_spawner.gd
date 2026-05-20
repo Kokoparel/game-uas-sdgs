@@ -4,8 +4,8 @@ const SAMPAH_SCENE = preload("res://sampah.tscn")
 
 # Menggunakan @export supaya angka ini muncul di Inspector Godot (kanan layar)
 @export var jeda_muncul = 5.0        # Ubah ke 5.0 atau lebih besar biar lebih jarang
-@export var kecepatan_min = 20.0     # Kecepatan paling lambat
-@export var kecepatan_max = 40.0     # Kecepatan paling cepat (kurangi angka ini kalau terlalu ngebut)
+@export var kecepatan_min = 40000.0     # Kecepatan paling lambat
+@export var kecepatan_max = 40000.0     # Kecepatan paling cepat (kurangi angka ini kalau terlalu ngebut)
 @export var jumlah_sekali_spawn = 1 # Mau berapa sampah muncul berbarengan?
 
 var batas_atas_laut = 540 
