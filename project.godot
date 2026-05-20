@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Mancing"
-run/main_scene="uid://cmft4wm2a2wbw"
+run/main_scene="uid://dor7uwux2u1yv"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -11,6 +11,7 @@ const BOBBER_SCENE = preload("res://bobber.tscn")
 const TENSION_MINIGAME_SCENE = preload("res://tension_minigame.tscn")
 const BAYANGAN_SCENE = preload("res://bayangan_ikan.tscn") # Memanggil scene bayangan
 
+var sedang_melempar = false
 var is_fishing = false 
 var kail_terlempar = false 
 var bobber_aktif = null 
@@ -57,40 +58,46 @@ func _unhandled_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		
 		# --- SCANNER PENDETEKSI SAMPAH ---
-		# Bikin alat scan ke dunia 2D
 		var space_state = get_world_2d().direct_space_state
 		var query = PhysicsPointQueryParameters2D.new()
-		query.position = get_global_mouse_position() # Titik scan ada di posisi mouse
-		
+		query.position = get_global_mouse_position() 
 		query.collide_with_areas = true
-		# Tembakkan scanner-nya!
 		
 		var hasil_klik = space_state.intersect_point(query)
-		
-		# Cek apakah scanner nabrak sesuatu?
 		if hasil_klik.size() > 0:
 			for objek in hasil_klik:
 				if objek.collider is Area2D: 
-					# Kalau yang diklik adalah Area2D (Sampah), batalkan mancing!
-					# Biarkan script sampah.gd yang mengambil alih kliknya.
 					return 
 		# ---------------------------------
 		
-		# Kalau scannernya nggak nabrak sampah, baru boleh mancing:
-# Kalau scannernya nggak nabrak sampah, baru boleh mancing:
+		# --- LOGIKA KLIK YANG BARU & AMAN ---
 		if not is_fishing:
 			mulai_mancing()
-		elif is_fishing and not lagi_minigame: # <--- TAMBAHIN SYARAT INI
-			tarik_pancingan()
+		elif is_fishing:
+			if sedang_melempar:
+				return # CUEKIN KLIK KALAU LAGI ANIMASI LEMPAR!
+			elif not lagi_minigame:
+				tarik_pancingan()
 			
 func mulai_mancing():
+	sedang_melempar = true 
 	is_fishing = true 
 	ikan_gigit = false 
 	ikon_alert.visible = false 
 	velocity = Vector2.ZERO 
 	
+	# SAFETY NET 1: Hapus bobber lama kalau nge-bug tertinggal
+	if bobber_aktif != null:
+		bobber_aktif.queue_free()
+		bobber_aktif = null
+	
 	anim.play("throw_down")
 	await anim.animation_finished
+	
+	# SAFETY NET 2: Cek apakah klik dibatalkan pas animasi jalan!
+	if not is_fishing:
+		sedang_melempar = false
+		return
 	
 	bobber_aktif = BOBBER_SCENE.instantiate()
 	get_tree().current_scene.add_child(bobber_aktif) 
@@ -100,7 +107,6 @@ func mulai_mancing():
 	tali.visible = true   
 	
 	var target_jatuh = bobber_aktif.global_position + Vector2(0, 200) 
-	
 	var tween = create_tween()
 	tween.tween_property(bobber_aktif, "global_position", target_jatuh, 0.4)\
 		.set_ease(Tween.EASE_OUT)\
@@ -108,50 +114,45 @@ func mulai_mancing():
 		
 	await tween.finished
 	
+	sedang_melempar = false # Gembok lempar dibuka!
+	
 	if bobber_aktif != null:
 		bobber_aktif.mendarat_di_air()
 		
-		# --- SISTEM BAYANGAN IKAN & TIMER ---
-		var waktu_tunggu = randf_range(3.0, 6.0) # Total waktu nunggu
-		var durasi_berenang = 1.5 # Waktu bayangan nyamperin kail
+		var waktu_tunggu = randf_range(3.0, 6.0) 
+		var durasi_berenang = 1.5 
 		var waktu_sebelum_muncul = waktu_tunggu - durasi_berenang 
 		
 		print("Plung! Menunggu ikan...")
 		
-		# 1. Tunggu sampai bayangan harus muncul
+		# Simpan identitas bobber ini buat dicocokkan nanti
+		var bobber_sementara = bobber_aktif
+		
 		await get_tree().create_timer(waktu_sebelum_muncul).timeout
 		
-		# 2. Cek apakah pemain keburu narik pancingan duluan?
-		if not kail_terlempar or bobber_aktif == null:
-			return # Batalkan kemunculan ikan
+		# SAFETY NET 3: Cek kalau bobber udah ditarik, ATAU player udah melempar bobber baru!
+		if not kail_terlempar or bobber_aktif == null or bobber_aktif != bobber_sementara:
+			return 
 			
-		# 3. Spawn Bayangan Ikan
 		var bayangan = BAYANGAN_SCENE.instantiate()
 		get_tree().current_scene.add_child(bayangan)
-		
-		# --- TAMBAHIN BARIS INI BIAR ANIMASINYA MAIN ---
 		bayangan.get_node("AnimatedSprite2D").play("bayangan_ikan")
-		# -----------------------------------------------
 		
-		# Taruh bayangan di posisi acak di sekitar bobber
 		var offset_acak = Vector2(randf_range(-60, 60), randf_range(40, 80))
 		bayangan.global_position = bobber_aktif.global_position + offset_acak
 		
-		# 4. Animasikan bayangan berenang menuju bobber
 		var tween_ikan = create_tween()
 		tween_ikan.tween_property(bayangan, "global_position", bobber_aktif.global_position, durasi_berenang)
 		
 		await tween_ikan.finished
 		
-		# 5. Cek lagi, siapa tau ditarik pas ikannya lagi berenang
-		if not kail_terlempar or bobber_aktif == null:
-			bayangan.queue_free()
+		# SAFETY NET 4: Cek sekali lagi pas bayangan nyampe
+		if not kail_terlempar or bobber_aktif == null or bobber_aktif != bobber_sementara:
+			if is_instance_valid(bayangan):
+				bayangan.queue_free()
 			return
 			
-		# 6. Ikan sampai! Hapus bayangan (seolah nyelam gigit kail)
 		bayangan.queue_free()
-		
-		# 7. MUNCULKAN IKON "!"
 		ikan_gigit = true
 		ikon_alert.visible = true 
 		
@@ -162,11 +163,8 @@ func mulai_mancing():
 		print("IKAN GIGIT! CEPAT TARIK!")
 
 func tarik_pancingan():
-	# --- 1. LANGSUNG KUNCI GEMBOK DI SINI ---
-	# Biar pas animasi narik jalan, klik player diabaikan
-	lagi_minigame = true 
-	# ----------------------------------------
-	
+	sedang_melempar = false # Buka paksa gembok melempar
+	lagi_minigame = true
 	ikon_alert.visible = false
 
 	# Bersihkan laut (hapus kail dan tali)
@@ -184,21 +182,13 @@ func tarik_pancingan():
 	# --- PERCABANGAN LOGIKA ---
 	if ikan_gigit:
 		print("DAPAT IKAN! Masuk ke Tension Minigame...")
-		
 		var minigame = TENSION_MINIGAME_SCENE.instantiate()
 		get_tree().current_scene.add_child(minigame)
-		
 		minigame.mulai_minigame(0, global_position) 
-		
-		# (Gembok dibiarkan terkunci, nanti dibuka oleh tension_minigame.gd saat selesai)
 	else:
 		print("YAH, DITARIK TERLALU CEPAT / KOSONG!")
 		is_fishing = false 
-		
-		# --- 2. BUKA GEMBOKNYA DI SINI! ---
-		# Biar player bisa mancing lagi dengan normal!
-		lagi_minigame = false 
-		# ----------------------------------
+		lagi_minigame = false
 		
 func _on_tombol_buku_pressed():
 	# Pause gamenya biar waktu mancing gak jalan pas lagi baca!

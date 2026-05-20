@@ -1,10 +1,35 @@
-[gd_scene load_steps=6 format=3 uid="uid://4oeuuyk0w0fr"]
+[gd_scene load_steps=12 format=3 uid="uid://4oeuuyk0w0fr"]
 
 [ext_resource type="Texture2D" uid="uid://br53cx8uy3ix4" path="res://Assets/keep release iwak-1.png" id="1_8wh1x"]
 [ext_resource type="Script" uid="uid://do26ffsrb83xy" path="res://popup_ikan.gd" id="1_lgfeh"]
 [ext_resource type="Texture2D" uid="uid://ddovrweftrv5s" path="res://Assets/Frame 6.png" id="2_lgfeh"]
+[ext_resource type="Texture2D" uid="uid://ckyt321kkc367" path="res://Assets/Screenshot_2026-05-20_141711-removebg-preview.png" id="3_lkyxm"]
 [ext_resource type="Texture2D" uid="uid://deqorly6lqxkt" path="res://Assets/Frame 5.png" id="3_xcjuj"]
 [ext_resource type="AudioStream" uid="uid://b2x4iehr5u1d2" path="res://Assets/Sound ikan berhasil di pancing.mp3" id="5_xcjuj"]
+
+[sub_resource type="Gradient" id="Gradient_pthew"]
+colors = PackedColorArray(0.9790326, 0.75076836, 0, 1, 0.9999996, 0.97334653, 0.7189955, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f0lqg"]
+gradient = SubResource("Gradient_pthew")
+
+[sub_resource type="Curve" id="Curve_3jb08"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6818182, 0.61797756), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rjg3r"]
+curve = SubResource("Curve_3jb08")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7e18t"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 128.0
+spread = 180.0
+initial_velocity_min = 388.22998
+initial_velocity_max = 570.58
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_rjg3r")
+color_ramp = SubResource("GradientTexture1D_f0lqg")
 
 [node name="PopupIkan" type="CanvasLayer"]
 script = ExtResource("1_lgfeh")
@@ -30,6 +55,13 @@ offset_bottom = 222.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_8wh1x")
+
+[node name="EfekCahaya" type="GPUParticles2D" parent="BingkaiPopup"]
+emitting = false
+amount = 10
+texture = ExtResource("3_lkyxm")
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_7e18t")
 
 [node name="GambarIkan" type="TextureRect" parent="BingkaiPopup"]
 layout_mode = 0

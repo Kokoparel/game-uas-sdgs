@@ -3,7 +3,8 @@ extends CanvasLayer
 @onready var gambar_ikan = $BingkaiPopup/GambarIkan
 @onready var tombol_keep = $BingkaiPopup/TombolKeep
 @onready var tombol_release = $BingkaiPopup/TombolRelease
-
+@onready var cahaya = $BingkaiPopup/EfekCahaya
+	
 var ikan_terpilih = {}
 
 # --- DATABASE IKAN (Mesin Gacha) ---
@@ -83,6 +84,15 @@ func munculkan_ikan():
 	# 2. Tampilkan visualnya
 	gambar_ikan.texture = ikan_terpilih["gambar"]
 	print("GACHA DAPAT: ", ikan_terpilih["nama"])
+	
+# --- POLIPING: Jreng! Cahaya meledak ---
+	cahaya.restart() 
+	
+	# KUNCI POSISI: Paksa partikel pindah ke titik tengah gambar ikan!
+	# (Ganti 'gambar_ikan' dengan nama variabel TextureRect ikan kamu)
+	cahaya.global_position = gambar_ikan.global_position + (gambar_ikan.size / 2)
+	
+	cahaya.emitting = true
 	
 	# 3. Munculkan UI dan Pause game (biar waktu berhenti saat milih)
 	$SuaraMenang.play() # <--- TAMBAHIN INI
