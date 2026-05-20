@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dor7uwux2u1yv"]
+[gd_scene format=3 uid="uid://dor7uwux2u1yv"]
 
 [ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="1_qi1wl"]
 [ext_resource type="PackedScene" uid="uid://cmft4wm2a2wbw" path="res://kapal.tscn" id="2_dcmoc"]
@@ -13,9 +13,9 @@
 [ext_resource type="PackedScene" uid="uid://ccx0w73p4ia3m" path="res://layar_transisi.tscn" id="11_ybsgd"]
 [ext_resource type="AudioStream" uid="uid://r47rmxr72epg" path="res://Assets/BGM Di kapal.mp3" id="12_jqebo"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=1540318424]
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1428514658]
 offset_left = -577.0
 offset_top = -1089.0
 offset_right = 2490.0
@@ -24,30 +24,30 @@ scale = Vector2(1.1275098, 0.7584461)
 texture = ExtResource("1_qi1wl")
 stretch_mode = 1
 
-[node name="kapal" parent="." instance=ExtResource("2_dcmoc")]
+[node name="kapal" parent="." unique_id=979130312 instance=ExtResource("2_dcmoc")]
 position = Vector2(535, 277)
 scale = Vector2(3.86, 3.86)
 
-[node name="Player" parent="." instance=ExtResource("3_qmoj4")]
+[node name="Player" parent="." unique_id=1402173679 instance=ExtResource("3_qmoj4")]
 z_index = 1
 position = Vector2(554, 283)
 scale = Vector2(2.755, 2.755)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=55846607]
 
-[node name="TrashSpawner" type="Node2D" parent="."]
+[node name="TrashSpawner" type="Node2D" parent="." unique_id=463094154]
 script = ExtResource("5_x4ob8")
 jeda_muncul = 8.0
 kecepatan_min = 15.0
 kecepatan_max = 30.0
 
-[node name="Timer" type="Timer" parent="TrashSpawner"]
+[node name="Timer" type="Timer" parent="TrashSpawner" unique_id=1367281185]
 wait_time = 3.0
 autostart = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=701509710]
 
-[node name="TimerLabel" type="Label" parent="CanvasLayer"]
+[node name="TimerLabel" type="Label" parent="CanvasLayer" unique_id=601153672]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -59,7 +59,7 @@ grow_horizontal = 0
 scale = Vector2(2.76, 2.3200002)
 script = ExtResource("5_746c1")
 
-[node name="ObjectiveLabel" type="Label" parent="CanvasLayer"]
+[node name="ObjectiveLabel" type="Label" parent="CanvasLayer" unique_id=1519519636]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -70,7 +70,7 @@ offset_bottom = 159.0
 grow_horizontal = 0
 script = ExtResource("8_wox83")
 
-[node name="TombolBukaBuku" type="TextureButton" parent="CanvasLayer"]
+[node name="TombolBukaBuku" type="TextureButton" parent="CanvasLayer" unique_id=955344906]
 process_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
@@ -84,7 +84,7 @@ scale = Vector2(0.34, 0.34)
 texture_normal = ExtResource("9_hn4mu")
 script = ExtResource("10_ybsgd")
 
-[node name="OverlayGelap" type="ColorRect" parent="CanvasLayer"]
+[node name="OverlayGelap" type="ColorRect" parent="CanvasLayer" unique_id=76460408]
 process_mode = 3
 visible = false
 anchors_preset = 15
@@ -95,7 +95,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.5921569)
 
-[node name="TombolGameOver" type="TextureButton" parent="CanvasLayer"]
+[node name="TombolGameOver" type="TextureButton" parent="CanvasLayer" unique_id=543923925]
 process_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -111,9 +111,9 @@ grow_vertical = 2
 texture_normal = ExtResource("6_746c1")
 script = ExtResource("7_3g7ry")
 
-[node name="LayarTransisi" parent="CanvasLayer" instance=ExtResource("11_ybsgd")]
+[node name="LayarTransisi" parent="CanvasLayer" unique_id=528691212 instance=ExtResource("11_ybsgd")]
 
-[node name="BGMIdle" type="AudioStreamPlayer" parent="."]
+[node name="BGMIdle" type="AudioStreamPlayer" parent="." unique_id=91327850]
 process_mode = 3
 stream = ExtResource("12_jqebo")
 autoplay = true

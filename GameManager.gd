@@ -16,7 +16,7 @@ var fish_caught_today = 0
 var targets = {
 	1: 4,  # Day 1 = 4 ikan
 	2: 6,  # Day 2 = 6 ikan
-	3: 10  # Day 3 = 10 ikan
+	3: 1  # Day 3 = 10 ikan
 }
 
 func _ready():
@@ -80,12 +80,19 @@ func beneran_pindah_hari():
 		game_over = false
 		get_tree().reload_current_scene()
 	else:
-		# Kalau udah beres Day 3, balik ke awal atau ke Main Menu
-		reset_game()
-		get_tree().reload_current_scene()
+		# Day 3 selesai -> tampilkan Credit Scene
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://credit.tscn")
 
 func reset_game():
 	current_day = 1
 	fish_caught_today = 0
 	current_time = 60.0
 	game_over = false
+
+# --- DEBUG: Tekan F3 untuk langsung ke Rules ---
+func _unhandled_input(event):
+	if event is InputEventKey and event.pressed and event.keycode == KEY_F3:
+		print("[DEBUG] Langsung ke Rules!")
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://rules.tscn")

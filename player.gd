@@ -55,33 +55,39 @@ func _process(delta):
 
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var mouse_pos = get_global_mouse_position()
 		
 		# --- SCANNER PENDETEKSI SAMPAH ---
-		# Bikin alat scan ke dunia 2D
 		var space_state = get_world_2d().direct_space_state
 		var query = PhysicsPointQueryParameters2D.new()
-		query.position = get_global_mouse_position() # Titik scan ada di posisi mouse
-		
+		query.position = mouse_pos
 		query.collide_with_areas = true
-		# Tembakkan scanner-nya!
 		
 		var hasil_klik = space_state.intersect_point(query)
-		
-		# Cek apakah scanner nabrak sesuatu?
 		if hasil_klik.size() > 0:
 			for objek in hasil_klik:
 				if objek.collider is Area2D: 
-					# Kalau yang diklik adalah Area2D (Sampah), batalkan mancing!
-					# Biarkan script sampah.gd yang mengambil alih kliknya.
 					return 
 		# ---------------------------------
 		
-		# Kalau scannernya nggak nabrak sampah, baru boleh mancing:
-# Kalau scannernya nggak nabrak sampah, baru boleh mancing:
 		if not is_fishing:
+			# --- CEK APAKAH MANCING KE LAUT ---
+			# Tembakkan sinar (raycast) dari player ke titik klik
+			var ray_query = PhysicsRayQueryParameters2D.create(global_position, mouse_pos)
+			ray_query.exclude = [get_rid()] # Abaikan tubuh player
+			var ray_result = space_state.intersect_ray(ray_query)
+			
+			# Jika sinar menabrak garis tepi kapal, berarti kursor ada di LUAR kapal (di laut)!
+			# Jika kosong (tidak ada yang ditabrak), berarti klik masih di dalam kapal.
+			if ray_result.is_empty():
+				print("Kail jatuh di kapal! Klik area di luar kapal (laut).")
+				return
+			# ----------------------------------
+			
 			mulai_mancing()
-		elif is_fishing and not lagi_minigame: # <--- TAMBAHIN SYARAT INI
+		elif is_fishing and not lagi_minigame:
 			tarik_pancingan()
+
 			
 func mulai_mancing():
 	is_fishing = true 
@@ -100,6 +106,7 @@ func mulai_mancing():
 	tali.visible = true   
 	
 	var target_jatuh = bobber_aktif.global_position + Vector2(0, 200) 
+
 	
 	var tween = create_tween()
 	tween.tween_property(bobber_aktif, "global_position", target_jatuh, 0.4)\

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dhfhh26sdgict"]
+
+[ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="1_water"]
+[ext_resource type="Script" uid="uid://dyk4dc5wsql6q" path="res://credit.gd" id="2_script"]
+
+[node name="Credit" type="Node2D" unique_id=1347504830]
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=519168921]
+modulate = Color(0.12, 0.15, 0.28, 1)
+offset_left = -577.0
+offset_top = -1089.0
+offset_right = 2490.0
+offset_bottom = 1703.0
+scale = Vector2(1.1275098, 0.7584461)
+texture = ExtResource("1_water")
+stretch_mode = 1
+
+[node name="Gelembung" type="CPUParticles2D" parent="." unique_id=541356655]
+position = Vector2(640, 750)
+amount = 20
+lifetime = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 15.0
+initial_velocity_max = 40.0
+angular_velocity_min = -15.0
+angular_velocity_max = 15.0
+scale_amount_min = 0.08
+scale_amount_max = 0.22
+color = Color(0.6, 0.75, 1, 0.3)
+
+[node name="ScrollContainer" type="Node2D" parent="." unique_id=760446286]
+
+[node name="CreditText" type="Label" parent="ScrollContainer" unique_id=431685938]
+offset_right = 800.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1931726638]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)

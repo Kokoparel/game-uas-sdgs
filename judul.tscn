@@ -1,11 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://bjxtqjcsnrvlc"]
+[gd_scene format=3 uid="uid://bjxtqjcsnrvlc"]
 
 [ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="1_druh1"]
+[ext_resource type="Script" uid="uid://bnjr5quc0kbdc" path="res://judul.gd" id="1_judul_script"]
 [ext_resource type="Texture2D" uid="uid://0kgdntirp28w" path="res://Assets/judul_red_transparent.png" id="2_vcp2x"]
+[ext_resource type="Texture2D" path="res://Assets/bubble.png" id="3_bubble"]
+[ext_resource type="AudioStream" uid="uid://bffyh8sw8ffvp" path="res://Assets/Black Souls - Name, Alice (3).mp3" id="4_xdvg7"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=1637959222]
+script = ExtResource("1_judul_script")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=692965817]
 offset_left = -577.0
 offset_top = -1089.0
 offset_right = 2490.0
@@ -14,7 +18,36 @@ scale = Vector2(1.1275098, 0.7584461)
 texture = ExtResource("1_druh1")
 stretch_mode = 1
 
-[node name="JudulRedTransparent" type="Sprite2D" parent="."]
-position = Vector2(573, 314)
+[node name="JudulRedTransparent" type="Sprite2D" parent="." unique_id=181195196]
+position = Vector2(640, 320)
 scale = Vector2(0.38, 0.38)
 texture = ExtResource("2_vcp2x")
+
+[node name="Gelembung" type="CPUParticles2D" parent="." unique_id=529368721]
+position = Vector2(640, 750)
+amount = 25
+lifetime = 4.5
+texture = ExtResource("3_bubble")
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+angular_velocity_min = -20.0
+angular_velocity_max = 20.0
+scale_amount_min = 0.12
+scale_amount_max = 0.35
+color = Color(0.82, 0.92, 1, 0.6)
+
+
+[node name="TombolMulai" type="Button" parent="." unique_id=1913866449]
+offset_right = 1280.0
+offset_bottom = 720.0
+flat = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1622682625]
+process_mode = 3
+stream = ExtResource("4_xdvg7")
+autoplay = true

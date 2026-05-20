@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://jwtljgvsch38"]
+
+[ext_resource type="Script" uid="uid://qlin5bek5d74" path="res://rules.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dkasjoydmhjct" path="res://Assets/Water.png" id="2_water"]
+[ext_resource type="Texture2D" uid="uid://br53cx8uy3ix4" path="res://Assets/keep release iwak-1.png" id="3_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board"]
+bg_color = Color(0.12, 0.08, 0.05, 0.85)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.38, 0.25, 0.15, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.42, 0.27, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.45, 0.25, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.3, 0.18, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.32, 0.16, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.55, 0.36, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.58, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Rules" type="Node2D" unique_id=5220773]
+script = ExtResource("1_script")
+
+[node name="LautBG" type="TextureRect" parent="." unique_id=1397107126]
+modulate = Color(0.15, 0.2, 0.35, 1)
+offset_left = -577.0
+offset_top = -1089.0
+offset_right = 2490.0
+offset_bottom = 1703.0
+scale = Vector2(1.1275098, 0.7584461)
+texture = ExtResource("2_water")
+stretch_mode = 1
+
+[node name="FrameBG" type="NinePatchRect" parent="." unique_id=1003360089]
+texture_filter = 1
+offset_left = 120.0
+offset_top = 30.0
+offset_right = 1160.0
+offset_bottom = 690.0
+texture = ExtResource("3_bg")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="InnerBoard" type="Panel" parent="FrameBG" unique_id=981109291]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_board")
+
+[node name="MarginContainer" type="MarginContainer" parent="FrameBG/InnerBoard" unique_id=633229302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 25
+
+[node name="VBox" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer" unique_id=588645575]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Header" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox" unique_id=1537552720]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Judul" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Header" unique_id=809772648]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "CARA BERMAIN"
+horizontal_alignment = 1
+
+[node name="Line" type="ColorRect" parent="FrameBG/InnerBoard/MarginContainer/VBox/Header" unique_id=567033409]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.38, 0.25, 0.15, 0.8)
+
+[node name="Grid" type="GridContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox" unique_id=1989706084]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="BoxMancing" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid" unique_id=182742497]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxMancing" unique_id=1384525244]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.45, 1)
+theme_override_font_sizes/font_size = 17
+text = "🎣 MANCING"
+
+[node name="Desc" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxMancing" unique_id=1913039463]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "• Klik area laut untuk melempar kail.
+• Tunggu sampai tanda \"!\" muncul, lalu klik cepat untuk menarik!"
+autowrap_mode = 3
+
+[node name="BoxKeepRelease" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid" unique_id=899057976]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxKeepRelease" unique_id=1044161988]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.45, 1)
+theme_override_font_sizes/font_size = 17
+text = "⚖️ KEEP ATAU RELEASE"
+
+[node name="Desc" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxKeepRelease" unique_id=1089611631]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "• Ikan Dilindungi -> Pilih RELEASE (+5 Detik).
+• Ikan Biasa -> Pilih KEEP (masuk target harian).
+• Salah pilih akan mengurangi waktu sebanyak 5 detik!"
+autowrap_mode = 3
+
+[node name="BoxMinigame" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid" unique_id=1337585664]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxMinigame" unique_id=2100884530]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.45, 1)
+theme_override_font_sizes/font_size = 17
+text = "🐟 TENSION MINIGAME"
+
+[node name="Desc" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxMinigame" unique_id=572678071]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "• Tahan zona hijau menggunakan tombol kiri-kanan agar ikan tetap berada di dalamnya.
+• Bar penuh = berhasil, bar habis = ikan lepas!"
+autowrap_mode = 3
+
+[node name="BoxSampah" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid" unique_id=376452054]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxSampah" unique_id=989521070]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.45, 1)
+theme_override_font_sizes/font_size = 17
+text = "🗑️ SAMPAH LAUT"
+
+[node name="Desc" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxSampah" unique_id=1937799648]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "• Klik sampah yang mengapung untuk membersihkan (+5 Detik).
+• Hati-hati! Jika sampah lolos keluar layar, waktu berkurang 3 detik!"
+autowrap_mode = 3
+
+[node name="BoxTarget" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid" unique_id=546754451]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxTarget" unique_id=821421590]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.45, 1)
+theme_override_font_sizes/font_size = 17
+text = "🎯 TARGET HARIAN"
+
+[node name="Desc" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxTarget" unique_id=1225141648]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "• Day 1: 4 Ikan  |  Day 2: 6 Ikan  |  Day 3: 10 Ikan
+• Penuhi target sebelum waktu habis untuk melanjutkan hari berikutnya."
+autowrap_mode = 3
+
+[node name="BoxTujuan" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid" unique_id=1014975861]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxTujuan" unique_id=1858850428]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.45, 1)
+theme_override_font_sizes/font_size = 17
+text = "🌏 SDGS GOAL 14"
+
+[node name="Desc" type="Label" parent="FrameBG/InnerBoard/MarginContainer/VBox/Grid/BoxTujuan" unique_id=565428787]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "• Jaga ekosistem laut dengan melepaskan spesies yang dilindungi dan membersihkan laut dari sampah plastik!"
+autowrap_mode = 3
+
+[node name="Footer" type="VBoxContainer" parent="FrameBG/InnerBoard/MarginContainer/VBox" unique_id=1339410923]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Line2" type="ColorRect" parent="FrameBG/InnerBoard/MarginContainer/VBox/Footer" unique_id=1021314497]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.38, 0.25, 0.15, 0.8)
+
+[node name="TombolMulai" type="Button" parent="FrameBG/InnerBoard/MarginContainer/VBox/Footer" unique_id=1005499858]
+custom_minimum_size = Vector2(250, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "Mulai Bermain"
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1413390139]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="FrameBG/InnerBoard/MarginContainer/VBox/Footer/TombolMulai" to="." method="_on_tombol_mulai_pressed"]
